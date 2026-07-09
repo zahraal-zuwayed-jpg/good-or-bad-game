@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Good or Bad | Build the Right Conversation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070B14;
+    --panel:#101828;
+    --panel-2:#0C1322;
+    --border:#1E2A42;
+    --border-soft:#182236;
+    --text:#EAF0FB;
+    --text-dim:#94A3C4;
+    --text-faint:#5A6786;
+    --lime:#C6FF3D;
+    --lime-dim:rgba(198,255,61,.14);
+    --good:#34D399;
+    --good-bg:rgba(52,211,153,.10);
+    --good-bg-strong:rgba(52,211,153,.18);
+    --bad:#FB7185;
+    --bad-bg:rgba(251,113,133,.10);
+    --bad-bg-strong:rgba(251,113,133,.18);
+    --amber:#FBBF24;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(198,255,61,0.06), transparent 60%),
+      radial-gradient(900px 500px at 5% 110%, rgba(52,211,153,0.06), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:'IBM Plex Sans Arabic','Tajawal',Tahoma,Arial,sans-serif;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image:radial-gradient(circle at 50% 20%, black, transparent 75%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{
+    position:relative; z-index:1;
+    max-width:1080px;
+    margin:0 auto;
+    padding:36px 20px 90px;
+  }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Tajawal',sans-serif; font-weight:700; font-size:12.5px;
+    letter-spacing:.3px;
+    color:var(--lime);
+    background:var(--lime-dim);
+    border:1px solid rgba(198,255,61,.3);
+    padding:6px 14px 6px 10px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);}
+  h1{
+    font-family:'Tajawal',sans-serif;
+    font-weight:900;
+    font-size:clamp(26px,4vw,38px);
+    line-height:1.25;
+    margin:0 0 10px;
+    letter-spacing:-.2px;
+  }
+  h1 span{color:var(--lime);}
+  .sub{
+    color:var(--text-dim);
+    font-size:15.5px;
+    line-height:1.9;
+    max-width:720px;
+    margin:0 0 22px;
+  }
+
+  .hintrow{
+    display:flex; gap:14px; align-items:stretch;
+    margin-bottom:26px;
+    flex-wrap:wrap;
+  }
+  .hintbar{
+    flex:1; min-width:280px;
+    display:flex; gap:12px; align-items:flex-start;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-inline-start:3px solid var(--lime);
+    border-radius:12px;
+    padding:14px 16px;
+  }
+  .hintbar svg{flex:none; margin-top:2px;}
+  .hintbar b{color:var(--lime); font-family:'Tajawal',sans-serif; font-weight:700;}
+  .hintbar p{margin:0; color:var(--text-dim); font-size:13.6px; line-height:1.85;}
+
+  .timerbox{
+    flex:none;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px 22px;
+    min-width:110px;
+  }
+  .timerbox .tval{
+    font-family:'Tajawal',sans-serif; font-weight:800; font-size:22px;
+    font-variant-numeric:tabular-nums;
+    color:var(--lime);
+  }
+  .timerbox.urgent .tval{color:var(--bad); animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+  .timerbox .tlbl{font-size:10px; color:var(--text-faint); font-weight:700; letter-spacing:.5px; text-transform:uppercase;}
+
+  .status{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:14px;
+    margin-bottom:22px;
+  }
+  .stat-group{display:flex; gap:10px; flex-wrap:wrap;}
+  .stat{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:9px 14px;
+    font-size:13px;
+    color:var(--text-dim);
+    display:flex; align-items:center; gap:8px;
+  }
+  .stat b{color:var(--text); font-family:'Tajawal',sans-serif; font-size:14px;}
+  .reset-btn{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    font-family:'IBM Plex Sans Arabic',sans-serif;
+    font-size:13px; font-weight:500;
+    padding:9px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .reset-btn:hover{color:var(--text); border-color:#2A3B5C; background:#101B32;}
+  .reset-btn:active{transform:scale(.97);}
+
+  .section-label{
+    font-family:'Tajawal',sans-serif; font-weight:700; font-size:13px;
+    color:var(--text-faint); letter-spacing:.4px;
+    margin:0 0 12px; text-transform:uppercase;
+  }
+  .pool{
+    display:flex; flex-wrap:wrap; gap:10px;
+    background:var(--panel-2);
+    border:1px dashed var(--border);
+    border-radius:16px;
+    padding:18px;
+    min-height:96px;
+    margin-bottom:34px;
+    align-content:flex-start;
+  }
+  .pool:empty::after{
+    content:"All messages sorted 👇";
+    color:var(--text-faint);
+    font-size:13.5px;
+    margin:auto;
+  }
+
+  .card{
+    touch-action:none;
+    user-select:none;
+    -webkit-user-select:none;
+    cursor:grab;
+    background:#141F35;
+    border:1px solid #26385A;
+    border-radius:14px;
+    border-start-start-radius:4px;
+    padding:12px 14px;
+    max-width:340px;
+    min-width:190px;
+    display:flex; flex-direction:column; gap:6px;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+    transition:box-shadow .15s, border-color .15s, transform .15s;
+    position:relative;
+  }
+  .card:hover{border-color:#38517F;}
+  .card:active{cursor:grabbing;}
+  .card.dragging{
+    box-shadow:0 18px 40px rgba(0,0,0,.55), 0 0 0 2px var(--lime);
+    transform:scale(1.03) rotate(-1deg);
+    cursor:grabbing;
+    opacity:.98;
+  }
+  .card.selected{outline:2px solid var(--lime); outline-offset:2px;}
+  .card-meta{
+    display:flex; align-items:center; gap:6px;
+    font-family:'Tajawal',sans-serif; font-size:11px; font-weight:700;
+    color:var(--text-faint); letter-spacing:.2px;
+  }
+  .card-meta .badge{
+    width:16px;height:16px;border-radius:5px;
+    background:var(--lime-dim); color:var(--lime);
+    display:flex; align-items:center; justify-content:center;
+    font-size:10px;
+  }
+  .card-text{
+    font-size:14.5px; line-height:1.75; color:var(--text); margin:0;
+  }
+  .card.correct{cursor:default;}
+  .card.correct.cat-good{border-color:rgba(52,211,153,.5); background:linear-gradient(180deg,#141F35,#122A24);}
+  .card.correct.cat-bad{border-color:rgba(251,113,133,.5); background:linear-gradient(180deg,#141F35,#2A1620);}
+  .step-badge{
+    position:absolute; top:-9px; inset-inline-start:-9px;
+    width:22px; height:22px; border-radius:50%;
+    background:var(--good); color:#052018;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Tajawal',sans-serif; font-weight:800; font-size:11px;
+    box-shadow:0 2px 6px rgba(0,0,0,.4);
+  }
+
+  @keyframes shake{
+    10%,90%{transform:translateX(-1px);}
+    20%,80%{transform:translateX(3px);}
+    30%,50%,70%{transform:translateX(-6px);}
+    40%,60%{transform:translateX(6px);}
+  }
+  .card.shake{animation:shake .5s; border-color:var(--bad) !important; box-shadow:0 0 0 2px rgba(251,113,133,.35);}
+
+  .zones{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  @media (max-width:760px){
+    .zones{grid-template-columns:1fr;}
+  }
+  .zone{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:16px;
+    display:flex; flex-direction:column;
+    min-height:260px;
+    transition:box-shadow .15s, border-color .15s;
+  }
+  .zone.hover{box-shadow:0 0 0 2px var(--lime) inset;}
+  .zone.flash-wrong{box-shadow:0 0 0 2px var(--bad) inset;}
+  .zone-head{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:6px;
+  }
+  .zone-title{
+    display:flex; align-items:center; gap:9px;
+    font-family:'Tajawal',sans-serif; font-weight:800; font-size:16px;
+  }
+  .zone-icon{
+    width:30px;height:30px;border-radius:9px;
+    display:flex; align-items:center; justify-content:center;
+    flex:none;
+  }
+  .zone[data-cat="good"] .zone-icon{background:var(--good-bg); color:var(--good);}
+  .zone[data-cat="bad"] .zone-icon{background:var(--bad-bg); color:var(--bad);}
+  .zone[data-cat="good"] .zone-title{color:var(--good);}
+  .zone[data-cat="bad"] .zone-title{color:var(--bad);}
+  .zone-count{
+    font-family:'Tajawal',sans-serif; font-weight:700; font-size:12.5px;
+    color:var(--text-faint);
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    padding:3px 9px;
+    border-radius:99px;
+  }
+  .zone-sub{
+    font-size:12px; color:var(--text-faint); line-height:1.7;
+    margin:0 0 12px;
+  }
+  .zone-body{
+    display:flex; flex-direction:column; gap:8px;
+    flex:1;
+  }
+  .zone-body:empty::after{
+    content:attr(data-empty);
+    font-size:12px; color:var(--text-faint);
+    border:1px dashed var(--border-soft);
+    border-radius:10px;
+    padding:14px;
+    text-align:center;
+  }
+  .zone-body .card{max-width:none; min-width:0; cursor:default;}
+  .zone-body .card:active{cursor:default;}
+
+  .toast{
+    position:fixed;
+    bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:#1A2338; border:1px solid var(--amber);
+    color:var(--text);
+    padding:12px 20px;
+    border-radius:12px;
+    font-size:13.5px;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s, transform .2s;
+    z-index:50;
+    max-width:90vw;
+    text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  .done-banner{
+    display:none;
+    align-items:center; gap:14px;
+    background:linear-gradient(90deg, var(--lime-dim), rgba(52,211,153,.12));
+    border:1px solid rgba(198,255,61,.35);
+    border-radius:14px;
+    padding:16px 18px;
+    margin-top:26px;
+  }
+  .done-banner.show{display:flex;}
+  .done-banner .txt b{font-family:'Tajawal',sans-serif; color:var(--lime); font-size:15px;}
+  .done-banner .txt p{margin:3px 0 0; color:var(--text-dim); font-size:13px;}
+  .done-banner button{
+    margin-inline-start:auto;
+    background:var(--lime); color:#0B1200;
+    border:none; font-family:'Tajawal',sans-serif; font-weight:800;
+    font-size:13.5px; padding:10px 18px; border-radius:10px; cursor:pointer;
+  }
+  .done-banner button:active{transform:scale(.97);}
+
+  footer{
+    text-align:center; color:var(--text-faint); font-size:12px;
+    margin-top:50px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow"><span class="dot"></span> Customer Service Training — Tabby</div>
+  <h1>Good or <span>Bad</span>?</h1>
+  <p class="sub">Drag each customer-service message into the correct bucket. Well-formed, professional messages go into <b style="color:var(--good)">Good</b> — and they need to land in the right conversation order. Off-tone or unprofessional lines go into <b style="color:var(--bad)">Bad</b>.</p>
+
+  <div class="hintrow">
+    <div class="hintbar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C6FF3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+      <p><b>Hint: </b>Drag each customer-service message into the correct bucket: well-formed messages go into Good, off-tone/unprofessional into Bad. The Good bucket must be built in the correct conversation order — messages will bounce back if it isn't their turn yet.</p>
+    </div>
+    <div class="timerbox" id="timerBox">
+      <span class="tval" id="timerVal">03:00</span>
+      <span class="tlbl">Time left</span>
+    </div>
+  </div>
+
+  <div class="status">
+    <div class="stat-group">
+      <div class="stat">Sorted <b id="sortedCount">0</b>/16</div>
+      <div class="stat">Mistakes <b id="mistakeCount">0</b></div>
+    </div>
+    <button class="reset-btn" id="resetBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+      Restart
+    </button>
+  </div>
+
+  <p class="section-label">Items to Place</p>
+  <div class="pool" id="pool"></div>
+
+  <div class="zones" id="zones">
+    <div class="zone" data-cat="good">
+      <div class="zone-head">
+        <div class="zone-title">
+          <span class="zone-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+          </span>
+          Good (Ordered)
+        </div>
+        <span class="zone-count"><span id="cnt-good">0</span>/9</span>
+      </div>
+      <p class="zone-sub">Build the conversation from start to finish, in the correct order.</p>
+      <div class="zone-body" id="zone-good" data-empty="Drop the first message here"></div>
+    </div>
+
+    <div class="zone" data-cat="bad">
+      <div class="zone-head">
+        <div class="zone-title">
+          <span class="zone-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+          </span>
+          Bad
+        </div>
+        <span class="zone-count"><span id="cnt-bad">0</span>/7</span>
+      </div>
+      <p class="zone-sub">Off-tone, unprofessional, or over-apologetic lines.</p>
+      <div class="zone-body" id="zone-bad" data-empty="Drop here"></div>
+    </div>
+  </div>
+
+  <div class="done-banner" id="doneBanner">
+    <div class="txt">
+      <b>🎉 Conversation complete!</b>
+      <p id="doneSummary"></p>
+    </div>
+    <button id="doneReset">Play again</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>Built for customer service training — drag messages or tap to select, then tap a bucket</footer>
+</div>
+
+<script>
+const ITEMS = [
+  {id:'g1', cat:'good', order:1, text:'Hi Ahmed, Thank you for contacting Tabby. This is Khadijah and I will assist you today.'},
+  {id:'g2', cat:'good', order:2, text:'I understand that you are inquiring about why your orders are being rejected.'},
+  {id:'g3', cat:'good', order:3, text:'Please allow me a few moments to check your account and get back to you.'},
+  {id:'g4', cat:'good', order:4, text:'Thank you for waiting, Ahmed!'},
+  {id:'g5', cat:'good', order:5, text:'After reviewing your account, I can see that you can try to make purchases again after 1 month.'},
+  {id:'g6', cat:'good', order:6, text:'This is an automated decision that cannot be influenced manually.'},
+  {id:'g7', cat:'good', order:7, text:'Reducing the purchase amount and number of attempts help increase your approval chances.'},
+  {id:'g8', cat:'good', order:8, text:'Does this clarify everything for you or is there anything else I can assist you with today?'},
+  {id:'g9', cat:'good', order:9, text:'Thank you for contacting Tabby, have a great day.'},
+
+  {id:'b1', cat:'bad', text:'So you are receiving a lot of rejections?'},
+  {id:'b2', cat:'bad', text:'okay Ahmed, I can see that you can try again after 1 month'},
+  {id:'b3', cat:'bad', text:'Thank you have a lovely day <3'},
+  {id:'b4', cat:'bad', text:'Hi! this is Khadijah from Tabby'},
+  {id:'b5', cat:'bad', text:"This is completely automated. I apologize for this."},
+  {id:'b6', cat:'bad', text:"Since I've answered all your questions, I guess that is all from our side."},
+  {id:'b7', cat:'bad', text:'I will check this'},
+];
+
+const TOTAL_GOOD = 9;
+const TOTAL_BAD = 7;
+const TOTAL_SECONDS = 180; // 3 minutes
+
+let sortedCount = 0;
+let mistakes = 0;
+let selectedCard = null;
+let nextGoodOrder = 1;
+let timeLeft = TOTAL_SECONDS;
+let timerHandle = null;
+let finished = false;
+
+const pool = document.getElementById('pool');
+const zonesEl = document.getElementById('zones');
+const sortedCountEl = document.getElementById('sortedCount');
+const mistakeCountEl = document.getElementById('mistakeCount');
+const doneBanner = document.getElementById('doneBanner');
+const doneSummary = document.getElementById('doneSummary');
+const toastEl = document.getElementById('toast');
+const timerVal = document.getElementById('timerVal');
+const timerBox = document.getElementById('timerBox');
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function formatClock(s){
+  const m = Math.floor(s/60);
+  const sec = s%60;
+  return String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+}
+
+function startTimer(){
+  clearInterval(timerHandle);
+  timerVal.textContent = formatClock(timeLeft);
+  timerHandle = setInterval(()=>{
+    timeLeft--;
+    timerVal.textContent = formatClock(Math.max(timeLeft,0));
+    if(timeLeft <= 30) timerBox.classList.add('urgent');
+    if(timeLeft <= 0){
+      clearInterval(timerHandle);
+      timeLeft = 0;
+      if(!finished) endGame(false);
+    }
+  },1000);
+}
+
+let toastTimer = null;
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> toastEl.classList.remove('show'), 1800);
+}
+
+function buildCard(item){
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dataset.id = item.id;
+  card.dataset.cat = item.cat;
+  if(item.order) card.dataset.order = item.order;
+  card.tabIndex = 0;
+  card.setAttribute('role','button');
+  card.setAttribute('aria-label', 'Message: ' + item.text);
+  card.innerHTML = `
+    <div class="card-meta"><span class="badge">💬</span> Agent message</div>
+    <p class="card-text">${item.text}</p>
+  `;
+  attachDrag(card);
+  card.addEventListener('click', ()=>{
+    if(card.classList.contains('correct')) return;
+    if(selectedCard === card){ card.classList.remove('selected'); selectedCard = null; return; }
+    if(selectedCard) selectedCard.classList.remove('selected');
+    selectedCard = card;
+    card.classList.add('selected');
+  });
+  return card;
+}
+
+function init(){
+  clearInterval(timerHandle);
+  pool.innerHTML = '';
+  document.querySelectorAll('.zone-body').forEach(z=>z.innerHTML='');
+  sortedCount = 0; mistakes = 0; selectedCard = null; nextGoodOrder = 1;
+  timeLeft = TOTAL_SECONDS; finished = false;
+  sortedCountEl.textContent = '0';
+  mistakeCountEl.textContent = '0';
+  doneBanner.classList.remove('show');
+  timerBox.classList.remove('urgent');
+  document.getElementById('cnt-good').textContent = '0';
+  document.getElementById('cnt-bad').textContent = '0';
+  shuffle(ITEMS).forEach(item=> pool.appendChild(buildCard(item)));
+  startTimer();
+}
+
+function attemptPlace(card, zone){
+  if(finished || card.classList.contains('correct')) return;
+  const cat = zone.dataset.cat;
+  const itemCat = card.dataset.cat;
+
+  if(cat === 'bad'){
+    if(itemCat === 'bad'){
+      placeCorrect(card, 'bad');
+    } else {
+      wrongDrop(card, zone, 'That message actually belongs in Good — try the Good bucket.');
+    }
+    return;
+  }
+
+  // dropping into GOOD
+  if(itemCat !== 'good'){
+    wrongDrop(card, zone, 'That message actually belongs in Bad.');
+    return;
+  }
+  const order = parseInt(card.dataset.order, 10);
+  if(order === nextGoodOrder){
+    placeCorrect(card, 'good');
+    nextGoodOrder++;
+  } else if(order < nextGoodOrder){
+    wrongDrop(card, zone, "That message already has its place — check the conversation above.");
+  } else {
+    wrongDrop(card, zone, `Not yet — place message #${nextGoodOrder} in the conversation first.`);
+  }
+}
+
+function placeCorrect(card, cat){
+  document.getElementById('zone-'+cat).appendChild(card);
+  card.classList.add('correct','cat-'+cat);
+  card.classList.remove('selected');
+  if(cat === 'good'){
+    const badge = document.createElement('div');
+    badge.className = 'step-badge';
+    badge.textContent = card.dataset.order;
+    card.appendChild(badge);
+  }
+  sortedCount++;
+  sortedCountEl.textContent = sortedCount;
+  const cntEl = document.getElementById('cnt-'+cat);
+  cntEl.textContent = parseInt(cntEl.textContent)+1;
+  if(sortedCount === 16){
+    endGame(true);
+  }
+}
+
+function wrongDrop(card, zone, message){
+  mistakes++;
+  mistakeCountEl.textContent = mistakes;
+  card.classList.add('shake');
+  zone.classList.add('flash-wrong');
+  showToast(message);
+  setTimeout(()=>{
+    card.classList.remove('shake');
+    zone.classList.remove('flash-wrong');
+  }, 500);
+}
+
+function endGame(completed){
+  finished = true;
+  clearInterval(timerHandle);
+  if(completed){
+    doneSummary.textContent = mistakes === 0
+      ? 'Perfect run — every message sorted correctly with zero mistakes 👏'
+      : `All 16 messages sorted after ${mistakes} mistake${mistakes===1?'':'s'}. Nice work.`;
+  } else {
+    doneSummary.textContent = `Time's up! You sorted ${sortedCount}/16 messages correctly. Give it another try.`;
+    // lock remaining cards
+    document.querySelectorAll('.pool .card').forEach(c=>{
+      c.style.opacity = '.4';
+      c.style.pointerEvents = 'none';
+    });
+  }
+  doneBanner.classList.add('show');
+}
+
+// click-to-place fallback
+zonesEl.addEventListener('click', (e)=>{
+  const zone = e.target.closest('.zone');
+  if(!zone || !selectedCard || finished) return;
+  const card = selectedCard;
+  selectedCard = null;
+  attemptPlace(card, zone);
+});
+
+function attachDrag(card){
+  let dragging = false;
+  let offsetX=0, offsetY=0;
+  let startParent=null, startNext=null;
+
+  card.addEventListener('pointerdown', (e)=>{
+    if(finished || card.classList.contains('correct')) return;
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true;
+    card.setPointerCapture(e.pointerId);
+    const rect = card.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    startParent = card.parentNode;
+    startNext = card.nextSibling;
+    card.style.width = rect.width+'px';
+    card.style.position = 'fixed';
+    card.style.left = rect.left+'px';
+    card.style.top = rect.top+'px';
+    card.style.zIndex = 1000;
+    card.classList.add('dragging');
+    document.body.appendChild(card);
+    if(selectedCard){ selectedCard.classList.remove('selected'); selectedCard=null; }
+  });
+
+  card.addEventListener('pointermove', (e)=>{
+    if(!dragging) return;
+    card.style.left = (e.clientX - offsetX)+'px';
+    card.style.top = (e.clientY - offsetY)+'px';
+    card.style.visibility='hidden';
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    card.style.visibility='visible';
+    const zone = under && under.closest('.zone');
+    document.querySelectorAll('.zone').forEach(z=>z.classList.toggle('hover', z===zone));
+  });
+
+  function endDrag(e){
+    if(!dragging) return;
+    dragging = false;
+    card.classList.remove('dragging');
+    card.style.visibility='hidden';
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    card.style.visibility='visible';
+    card.style.position='';
+    card.style.left=''; card.style.top=''; card.style.width=''; card.style.zIndex='';
+    document.querySelectorAll('.zone').forEach(z=>z.classList.remove('hover'));
+
+    if(startNext) startParent.insertBefore(card, startNext);
+    else startParent.appendChild(card);
+
+    const zone = under && under.closest('.zone');
+    if(zone) attemptPlace(card, zone);
+  }
+
+  card.addEventListener('pointerup', endDrag);
+  card.addEventListener('pointercancel', endDrag);
+}
+
+document.getElementById('resetBtn').addEventListener('click', init);
+document.getElementById('doneReset').addEventListener('click', init);
+
+init();
+</script>
+</body>
+</html>
