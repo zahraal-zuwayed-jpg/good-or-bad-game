@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>Good or Bad | Build the Right Conversation</title>
+<title>جيد أو سيئ | رتّب المحادثة الصحيحة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,8 +31,8 @@
   html,body{margin:0;padding:0;}
   body{
     background:
-      radial-gradient(1100px 500px at 85% -10%, rgba(198,255,61,0.06), transparent 60%),
-      radial-gradient(900px 500px at 5% 110%, rgba(52,211,153,0.06), transparent 60%),
+      radial-gradient(1100px 500px at 15% -10%, rgba(198,255,61,0.06), transparent 60%),
+      radial-gradient(900px 500px at 95% 110%, rgba(52,211,153,0.06), transparent 60%),
       var(--bg);
     background-attachment:fixed;
     color:var(--text);
@@ -75,15 +75,14 @@
     font-family:'Tajawal',sans-serif;
     font-weight:900;
     font-size:clamp(26px,4vw,38px);
-    line-height:1.25;
+    line-height:1.3;
     margin:0 0 10px;
-    letter-spacing:-.2px;
   }
   h1 span{color:var(--lime);}
   .sub{
     color:var(--text-dim);
     font-size:15.5px;
-    line-height:1.9;
+    line-height:1.95;
     max-width:720px;
     margin:0 0 22px;
   }
@@ -104,7 +103,7 @@
   }
   .hintbar svg{flex:none; margin-top:2px;}
   .hintbar b{color:var(--lime); font-family:'Tajawal',sans-serif; font-weight:700;}
-  .hintbar p{margin:0; color:var(--text-dim); font-size:13.6px; line-height:1.85;}
+  .hintbar p{margin:0; color:var(--text-dim); font-size:13.6px; line-height:1.9;}
 
   .timerbox{
     flex:none;
@@ -123,7 +122,7 @@
   }
   .timerbox.urgent .tval{color:var(--bad); animation:pulse 1s infinite;}
   @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.45;}}
-  .timerbox .tlbl{font-size:10px; color:var(--text-faint); font-weight:700; letter-spacing:.5px; text-transform:uppercase;}
+  .timerbox .tlbl{font-size:10px; color:var(--text-faint); font-weight:700; letter-spacing:.3px;}
 
   .status{
     display:flex; align-items:center; justify-content:space-between;
@@ -159,7 +158,7 @@
   .section-label{
     font-family:'Tajawal',sans-serif; font-weight:700; font-size:13px;
     color:var(--text-faint); letter-spacing:.4px;
-    margin:0 0 12px; text-transform:uppercase;
+    margin:0 0 12px;
   }
   .pool{
     display:flex; flex-wrap:wrap; gap:10px;
@@ -172,7 +171,7 @@
     align-content:flex-start;
   }
   .pool:empty::after{
-    content:"All messages sorted 👇";
+    content:"كل الرسائل تم فرزها 👇";
     color:var(--text-faint);
     font-size:13.5px;
     margin:auto;
@@ -188,7 +187,7 @@
     border-radius:14px;
     border-start-start-radius:4px;
     padding:12px 14px;
-    max-width:340px;
+    max-width:360px;
     min-width:190px;
     display:flex; flex-direction:column; gap:6px;
     box-shadow:0 2px 6px rgba(0,0,0,.25);
@@ -216,7 +215,7 @@
     font-size:10px;
   }
   .card-text{
-    font-size:14.5px; line-height:1.75; color:var(--text); margin:0;
+    font-size:14.5px; line-height:1.85; color:var(--text); margin:0;
   }
   .card.correct{cursor:default;}
   .card.correct.cat-good{border-color:rgba(52,211,153,.5); background:linear-gradient(180deg,#141F35,#122A24);}
@@ -348,33 +347,33 @@
 <body>
 <div class="wrap">
 
-  <div class="eyebrow"><span class="dot"></span> Customer Service Training — Tabby</div>
-  <h1>Good or <span>Bad</span>?</h1>
-  <p class="sub">Drag each customer-service message into the correct bucket. Well-formed, professional messages go into <b style="color:var(--good)">Good</b> — and they need to land in the right conversation order. Off-tone or unprofessional lines go into <b style="color:var(--bad)">Bad</b>.</p>
+  <div class="eyebrow"><span class="dot"></span> تدريب فريق خدمة العملاء — تابي</div>
+  <h1>جيد أو <span>سيئ</span>؟</h1>
+  <p class="sub">اسحب كل رسالة من رسائل ممثل الدعم إلى الفئة الصحيحة. الرسائل الاحترافية والمكتوبة بشكل صحيح تروح في فئة <b style="color:var(--good)">جيد</b> — ولازم تُرتّب حسب تسلسل المحادثة الصحيح. أما الرسائل غير الاحترافية أو ذات النبرة الخاطئة فتروح في فئة <b style="color:var(--bad)">سيئ</b>.</p>
 
   <div class="hintrow">
     <div class="hintbar">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C6FF3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
-      <p><b>Hint: </b>Drag each customer-service message into the correct bucket: well-formed messages go into Good, off-tone/unprofessional into Bad. The Good bucket must be built in the correct conversation order — messages will bounce back if it isn't their turn yet.</p>
+      <p><b>تلميح: </b>اسحب كل رسالة إلى الفئة الصحيحة: الرسائل المكتوبة بشكل جيد تروح في "جيد"، والرسائل غير الاحترافية أو ذات النبرة الخاطئة تروح في "سيئ". فئة "جيد" لازم تُبنى بترتيب المحادثة الصحيح — الرسالة ترجع لك لو ما كان دورها لسا.</p>
     </div>
     <div class="timerbox" id="timerBox">
       <span class="tval" id="timerVal">03:00</span>
-      <span class="tlbl">Time left</span>
+      <span class="tlbl">الوقت المتبقي</span>
     </div>
   </div>
 
   <div class="status">
     <div class="stat-group">
-      <div class="stat">Sorted <b id="sortedCount">0</b>/16</div>
-      <div class="stat">Mistakes <b id="mistakeCount">0</b></div>
+      <div class="stat">تم فرزها <b id="sortedCount">0</b>/16</div>
+      <div class="stat">الأخطاء <b id="mistakeCount">0</b></div>
     </div>
     <button class="reset-btn" id="resetBtn">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-      Restart
+      إعادة البدء
     </button>
   </div>
 
-  <p class="section-label">Items to Place</p>
+  <p class="section-label">الرسائل المطلوب ترتيبها</p>
   <div class="pool" id="pool"></div>
 
   <div class="zones" id="zones">
@@ -384,12 +383,12 @@
           <span class="zone-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
           </span>
-          Good (Ordered)
+          جيد (بالترتيب)
         </div>
         <span class="zone-count"><span id="cnt-good">0</span>/9</span>
       </div>
-      <p class="zone-sub">Build the conversation from start to finish, in the correct order.</p>
-      <div class="zone-body" id="zone-good" data-empty="Drop the first message here"></div>
+      <p class="zone-sub">رتّب المحادثة من البداية للنهاية، بالترتيب الصحيح.</p>
+      <div class="zone-body" id="zone-good" data-empty="حط أول رسالة هنا"></div>
     </div>
 
     <div class="zone" data-cat="bad">
@@ -398,47 +397,47 @@
           <span class="zone-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
           </span>
-          Bad
+          سيئ
         </div>
         <span class="zone-count"><span id="cnt-bad">0</span>/7</span>
       </div>
-      <p class="zone-sub">Off-tone, unprofessional, or over-apologetic lines.</p>
-      <div class="zone-body" id="zone-bad" data-empty="Drop here"></div>
+      <p class="zone-sub">رسائل بنبرة خاطئة، غير احترافية، أو فيها اعتذار زائد.</p>
+      <div class="zone-body" id="zone-bad" data-empty="حط هنا"></div>
     </div>
   </div>
 
   <div class="done-banner" id="doneBanner">
     <div class="txt">
-      <b>🎉 Conversation complete!</b>
+      <b>🎉 اكتملت المحادثة!</b>
       <p id="doneSummary"></p>
     </div>
-    <button id="doneReset">Play again</button>
+    <button id="doneReset">العب مرة ثانية</button>
   </div>
 
   <div class="toast" id="toast"></div>
 
-  <footer>Built for customer service training — drag messages or tap to select, then tap a bucket</footer>
+  <footer>صُمم لتدريب خدمة العملاء — اسحب الرسائل أو اضغط عليها ثم اضغط على الفئة المناسبة</footer>
 </div>
 
 <script>
 const ITEMS = [
-  {id:'g1', cat:'good', order:1, text:'Hi Ahmed, Thank you for contacting Tabby. This is Khadijah and I will assist you today.'},
-  {id:'g2', cat:'good', order:2, text:'I understand that you are inquiring about why your orders are being rejected.'},
-  {id:'g3', cat:'good', order:3, text:'Please allow me a few moments to check your account and get back to you.'},
-  {id:'g4', cat:'good', order:4, text:'Thank you for waiting, Ahmed!'},
-  {id:'g5', cat:'good', order:5, text:'After reviewing your account, I can see that you can try to make purchases again after 1 month.'},
-  {id:'g6', cat:'good', order:6, text:'This is an automated decision that cannot be influenced manually.'},
-  {id:'g7', cat:'good', order:7, text:'Reducing the purchase amount and number of attempts help increase your approval chances.'},
-  {id:'g8', cat:'good', order:8, text:'Does this clarify everything for you or is there anything else I can assist you with today?'},
-  {id:'g9', cat:'good', order:9, text:'Thank you for contacting Tabby, have a great day.'},
+  {id:'g1', cat:'good', order:1, text:'مرحبًا أحمد، شاكرين تواصلك مع تابي. معك خديجة وبكون بخدمتك اليوم.'},
+  {id:'g2', cat:'good', order:2, text:'فهمت إنك تستفسر عن سبب رفض طلباتك.'},
+  {id:'g3', cat:'good', order:3, text:'خليني أتحقق من حسابك وأرجع لك بعد شوي.'},
+  {id:'g4', cat:'good', order:4, text:'شاكرين صبرك أحمد!'},
+  {id:'g5', cat:'good', order:5, text:'بعد ما راجعت حسابك، لاحظت إنك تقدر تحاول تسوي عمليات شراء مرة ثانية بعد شهر.'},
+  {id:'g6', cat:'good', order:6, text:'هذا قرار آلي ما يقدر أحد يتدخل فيه يدويًا.'},
+  {id:'g7', cat:'good', order:7, text:'تقليل مبلغ الشراء وعدد المحاولات يساعد على زيادة فرص الموافقة.'},
+  {id:'g8', cat:'good', order:8, text:'وضحت لك كل شيء؟ ولا فيه شي ثاني أقدر أساعدك فيه اليوم؟'},
+  {id:'g9', cat:'good', order:9, text:'شاكرين تواصلك مع تابي، نتمنى لك يوم سعيد.'},
 
-  {id:'b1', cat:'bad', text:'So you are receiving a lot of rejections?'},
-  {id:'b2', cat:'bad', text:'okay Ahmed, I can see that you can try again after 1 month'},
-  {id:'b3', cat:'bad', text:'Thank you have a lovely day <3'},
-  {id:'b4', cat:'bad', text:'Hi! this is Khadijah from Tabby'},
-  {id:'b5', cat:'bad', text:"This is completely automated. I apologize for this."},
-  {id:'b6', cat:'bad', text:"Since I've answered all your questions, I guess that is all from our side."},
-  {id:'b7', cat:'bad', text:'I will check this'},
+  {id:'b1', cat:'bad', text:'يعني طلباتك ترفض كثير؟'},
+  {id:'b2', cat:'bad', text:'طيب أحمد، أشوف إنك تقدر تحاول مرة ثانية بعد شهر'},
+  {id:'b3', cat:'bad', text:'يعطيك العافية يومك حلو <3'},
+  {id:'b4', cat:'bad', text:'هلا! معك خديجة من تابي'},
+  {id:'b5', cat:'bad', text:'هذا كله آلي. أعتذر عن ذلك.'},
+  {id:'b6', cat:'bad', text:'بما إني جاوبت على كل أسئلتك، أعتقد ما فيه شي ثاني من جهتنا.'},
+  {id:'b7', cat:'bad', text:'بتحقق من هذا'},
 ];
 
 const TOTAL_GOOD = 9;
@@ -509,9 +508,9 @@ function buildCard(item){
   if(item.order) card.dataset.order = item.order;
   card.tabIndex = 0;
   card.setAttribute('role','button');
-  card.setAttribute('aria-label', 'Message: ' + item.text);
+  card.setAttribute('aria-label', 'رسالة: ' + item.text);
   card.innerHTML = `
-    <div class="card-meta"><span class="badge">💬</span> Agent message</div>
+    <div class="card-meta"><span class="badge">💬</span> رد ممثل الدعم</div>
     <p class="card-text">${item.text}</p>
   `;
   attachDrag(card);
@@ -550,14 +549,14 @@ function attemptPlace(card, zone){
     if(itemCat === 'bad'){
       placeCorrect(card, 'bad');
     } else {
-      wrongDrop(card, zone, 'That message actually belongs in Good — try the Good bucket.');
+      wrongDrop(card, zone, 'هذي الرسالة تنتمي لفئة "جيد" — جرّب فئة "جيد".');
     }
     return;
   }
 
   // dropping into GOOD
   if(itemCat !== 'good'){
-    wrongDrop(card, zone, 'That message actually belongs in Bad.');
+    wrongDrop(card, zone, 'هذي الرسالة تنتمي لفئة "سيئ".');
     return;
   }
   const order = parseInt(card.dataset.order, 10);
@@ -565,9 +564,9 @@ function attemptPlace(card, zone){
     placeCorrect(card, 'good');
     nextGoodOrder++;
   } else if(order < nextGoodOrder){
-    wrongDrop(card, zone, "That message already has its place — check the conversation above.");
+    wrongDrop(card, zone, 'هذي الرسالة أخذت مكانها بالفعل — راجع المحادثة فوق.');
   } else {
-    wrongDrop(card, zone, `Not yet — place message #${nextGoodOrder} in the conversation first.`);
+    wrongDrop(card, zone, `لسا مو دورها — حط الرسالة رقم ${nextGoodOrder} في المحادثة أول.`);
   }
 }
 
@@ -607,11 +606,10 @@ function endGame(completed){
   clearInterval(timerHandle);
   if(completed){
     doneSummary.textContent = mistakes === 0
-      ? 'Perfect run — every message sorted correctly with zero mistakes 👏'
-      : `All 16 messages sorted after ${mistakes} mistake${mistakes===1?'':'s'}. Nice work.`;
+      ? 'أداء مثالي — كل الرسائل اترتبت صح بدون أي خطأ 👏'
+      : `اترتبت كل الـ16 رسالة بعد ${mistakes} خطأ. عمل ممتاز.`;
   } else {
-    doneSummary.textContent = `Time's up! You sorted ${sortedCount}/16 messages correctly. Give it another try.`;
-    // lock remaining cards
+    doneSummary.textContent = `خلص الوقت! رتبت ${sortedCount}/16 رسالة بشكل صحيح. جرّب مرة ثانية.`;
     document.querySelectorAll('.pool .card').forEach(c=>{
       c.style.opacity = '.4';
       c.style.pointerEvents = 'none';
